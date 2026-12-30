@@ -1,9 +1,18 @@
 """
-V2 Upgraded A4 4-up -> 20x A6 (105 x 148.5 mm) Explorer Binder Cards
-(5 sheets of A4, zero wasted paper, large kid-friendly typography, full Baoding itinerary included!)
+V3 Upgraded A4 4-up -> 24x A6 (105 x 148.5 mm) Explorer Binder Cards (6 sheets of A4)
+Includes:
+  - Full Baoding 2-day itinerary (09:30 departure, Maxx by Steigenberger Shenzhen Park Hotel, Option B)
+  - 4 NEW Baoding Historic Scenic Spot Check-in & Tracing Cards (P05-P08) with faint hand-drawn SVG
+    line-art backgrounds so kids can trace/draw or write right over them:
+      * 直隶总督署 (Qing Dynasty Governor's Office & Memorial Arch)
+      * 古莲花池   (Ancient Lotus Pond Arch Bridge, Pavilion & Lotus)
+      * 保定西大街 (West Street Lanterns & Baoding Donkey Burger)
+      * 淮军公所   (Huai Army Guild Hall Huizhou Horse-Head Wall & Grand Opera Stage)
+  - Complete Paleozoological Museum Explorer Guide (5 halls, 12 vocab cards, 8 individual treasure
+    collector cards, 3 eras, fun facts, 5 phrases, quiz, traceable fossil sketchbook, certificate)
 
 Fits the 3D-printed A6 Short-Edge Binder:
-  - Top 15 mm clear binding zone
+  - Top 15.5 mm clear binding zone
   - Exact 19-38-19 mm punch alignment circles at x = 14.5, 33.5, 71.5, 90.5 mm (y = 7.0 mm)
   - Center alignment dot at x = 52.5 mm
 """
@@ -13,6 +22,140 @@ import subprocess
 
 OUT_DIR = "/mnt/storage01/alonzo/bvac/baoding_2027"
 os.makedirs(OUT_DIR, exist_ok=True)
+
+TOTAL_PAGES = 24
+
+# =============================================================================
+# FAINT HAND-DRAWN SVG LINE-ART ILLUSTRATIONS (designed for tracing & writing over!)
+# Stroke uses soft slate-sepia (#8A94A0) at low opacity so it prints cleanly in color & B&W
+# =============================================================================
+SVG_ZONGDU = """
+<svg viewBox="0 0 280 200" width="100%" height="100%" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Main Qing Hall upturned roof -->
+  <path d="M22 86 Q60 72 95 44 L185 44 Q220 72 258 86" stroke-width="2.2"/>
+  <path d="M36 92 L244 92"/>
+  <path d="M72 44 Q140 34 208 44"/>
+  <!-- Roof ridge ornaments -->
+  <path d="M92 44 L88 34 L98 38 M188 44 L192 34 L182 38"/>
+  <!-- Pillars & Grand Hall doors -->
+  <line x1="56" y1="92" x2="56" y2="162" stroke-width="2"/>
+  <line x1="94" y1="92" x2="94" y2="162" stroke-width="2"/>
+  <line x1="186" y1="92" x2="186" y2="162" stroke-width="2"/>
+  <line x1="224" y1="92" x2="224" y2="162" stroke-width="2"/>
+  <!-- Center Plaque (直隶总督部院) -->
+  <rect x="114" y="96" width="52" height="18" rx="2"/>
+  <line x1="122" y1="105" x2="158" y2="105" stroke-dasharray="3 3"/>
+  <!-- Stone Steps & Base -->
+  <line x1="34" y1="162" x2="246" y2="162" stroke-width="2"/>
+  <line x1="106" y1="162" x2="106" y2="182"/>
+  <line x1="174" y1="162" x2="174" y2="182"/>
+  <line x1="106" y1="169" x2="174" y2="169"/>
+  <line x1="106" y1="176" x2="174" y2="176"/>
+  <line x1="20" y1="182" x2="260" y2="182" stroke-dasharray="6 4"/>
+  <!-- Hanging Lanterns -->
+  <ellipse cx="75" cy="112" rx="7" ry="10"/>
+  <line x1="75" y1="92" x2="75" y2="102"/>
+  <line x1="75" y1="122" x2="75" y2="130"/>
+  <ellipse cx="205" cy="112" rx="7" ry="10"/>
+  <line x1="205" y1="92" x2="205" y2="102"/>
+  <line x1="205" y1="122" x2="205" y2="130"/>
+  <!-- Cloud wisps -->
+  <path d="M26 36 Q34 28 46 32 Q54 26 64 34" stroke-dasharray="4 3"/>
+  <path d="M214 30 Q224 22 236 28 Q246 24 256 32" stroke-dasharray="4 3"/>
+</svg>
+"""
+
+SVG_LIANCHI = """
+<svg viewBox="0 0 280 200" width="100%" height="100%" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Classical Hexagonal Garden Pavilion (left) -->
+  <path d="M36 68 Q62 56 80 34 Q98 56 124 68" stroke-width="2"/>
+  <path d="M46 74 L114 74"/>
+  <circle cx="80" cy="30" r="3.5"/>
+  <line x1="56" y1="74" x2="56" y2="122" stroke-width="1.8"/>
+  <line x1="104" y1="74" x2="104" y2="122" stroke-width="1.8"/>
+  <path d="M48 122 L112 122"/>
+  <!-- Stone Arch Bridge (right) -->
+  <path d="M126 146 Q188 100 250 146" stroke-width="2.2"/>
+  <path d="M142 146 Q188 116 234 146" stroke-width="1.6"/>
+  <path d="M132 135 Q188 90 244 135" stroke-dasharray="4 3"/>
+  <!-- Water Ripples -->
+  <path d="M22 156 Q48 150 74 156 T126 156 T178 156 T230 156 T264 156"/>
+  <path d="M40 172 Q66 166 92 172 T144 172 T196 172 T248 172" stroke-dasharray="5 4"/>
+  <!-- Lotus Flower & Leaf (foreground) -->
+  <ellipse cx="66" cy="166" rx="22" ry="8"/>
+  <path d="M66 166 L82 162"/>
+  <path d="M206 166 Q196 150 206 138 Q216 150 206 166 Z"/>
+  <path d="M206 166 Q188 156 192 144 Q202 150 206 166"/>
+  <path d="M206 166 Q224 156 220 144 Q210 150 206 166"/>
+  <!-- Willow branches top right -->
+  <path d="M254 16 Q236 44 232 76 M264 20 Q250 50 248 84 M242 14 Q222 38 218 66" stroke-dasharray="3 3"/>
+</svg>
+"""
+
+SVG_XIDAJIE = """
+<svg viewBox="0 0 280 200" width="100%" height="100%" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Festive String of New Year Lanterns across top -->
+  <path d="M16 32 Q140 62 264 32" stroke-width="1.5"/>
+  <!-- 5 Hanging Lanterns -->
+  <g>
+    <line x1="48" y1="39" x2="48" y2="50"/><ellipse cx="48" cy="64" rx="11" ry="14"/><line x1="48" y1="78" x2="48" y2="88"/>
+    <line x1="94" y1="47" x2="94" y2="58"/><ellipse cx="94" cy="72" rx="11" ry="14"/><line x1="94" y1="86" x2="94" y2="96"/>
+    <line x1="140" y1="50" x2="140" y2="62"/><ellipse cx="140" cy="78" rx="13" ry="16"/><line x1="140" y1="94" x2="140" y2="106"/>
+    <line x1="186" y1="47" x2="186" y2="58"/><ellipse cx="186" cy="72" rx="11" ry="14"/><line x1="186" y1="86" x2="186" y2="96"/>
+    <line x1="232" y1="39" x2="232" y2="50"/><ellipse cx="232" cy="64" rx="11" ry="14"/><line x1="232" y1="78" x2="232" y2="88"/>
+  </g>
+  <!-- Historic West Street Shopfronts -->
+  <path d="M18 126 L74 114 L74 176 L18 176"/>
+  <path d="M262 126 L206 114 L206 176 L262 176"/>
+  <rect x="30" y="136" width="30" height="24" rx="2"/>
+  <rect x="220" y="136" width="30" height="24" rx="2"/>
+  <!-- Cute Round Crispy Baoding Donkey Burger (驴火) center bottom -->
+  <ellipse cx="140" cy="150" rx="34" ry="16" stroke-width="2"/>
+  <path d="M108 152 Q140 164 172 152" stroke-dasharray="3 3"/>
+  <path d="M116 144 Q140 138 164 144"/>
+  <!-- Steam wisps -->
+  <path d="M128 128 Q124 120 130 114 M142 126 Q138 118 144 112 M154 128 Q150 120 156 114"/>
+  <line x1="16" y1="178" x2="264" y2="178" stroke-dasharray="6 4"/>
+</svg>
+"""
+
+SVG_HUAIJUN = """
+<svg viewBox="0 0 280 200" width="100%" height="100%" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Classic Huizhou Stepped Horse-Head Walls (徽派马头墙) left & right -->
+  <path d="M18 176 L18 106 L34 106 L34 86 L52 86 L52 66 L72 66 L72 176" stroke-width="2"/>
+  <line x1="14" y1="106" x2="36" y2="106" stroke-width="2.4"/>
+  <line x1="30" y1="86" x2="54" y2="86" stroke-width="2.4"/>
+  <line x1="48" y1="66" x2="74" y2="66" stroke-width="2.4"/>
+
+  <path d="M262 176 L262 106 L246 106 L246 86 L228 86 L228 66 L208 66 L208 176" stroke-width="2"/>
+  <line x1="244" y1="106" x2="266" y2="106" stroke-width="2.4"/>
+  <line x1="226" y1="86" x2="250" y2="86" stroke-width="2.4"/>
+  <line x1="206" y1="66" x2="232" y2="66" stroke-width="2.4"/>
+
+  <!-- Grand Indoor Qing Opera Stage (大戏楼) center -->
+  <path d="M76 84 Q108 72 140 48 Q172 72 204 84" stroke-width="2.2"/>
+  <path d="M84 90 L196 90"/>
+  <line x1="94" y1="90" x2="94" y2="152" stroke-width="2"/>
+  <line x1="186" y1="90" x2="186" y2="152" stroke-width="2"/>
+  <!-- Stage Curtains & Platform -->
+  <path d="M94 96 Q116 112 140 96 Q164 112 186 96" stroke-dasharray="4 3"/>
+  <rect x="82" y="152" width="116" height="24" rx="2" stroke-width="1.8"/>
+  <line x1="82" y1="160" x2="198" y2="160"/>
+  <line x1="14" y1="176" x2="266" y2="176" stroke-dasharray="6 4"/>
+</svg>
+"""
+
+SVG_DINO_TRACE = """
+<svg viewBox="0 0 280 220" width="100%" height="100%" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cute friendly long-neck Mamenchisaurus outline for tracing -->
+  <path d="M42 174 Q66 170 92 152 Q112 132 144 134 Q172 136 186 122 Q200 100 214 66 Q220 50 232 48 Q246 48 248 56 Q246 64 232 64 Q222 66 216 84 Q206 116 196 138 Q194 152 192 184 L178 184 L176 156 Q152 162 128 158 L124 184 L110 184 L110 156 Q82 172 42 174 Z" stroke-dasharray="5 3"/>
+  <circle cx="236" cy="54" r="2"/>
+  <!-- Spiral Ammonite Fossil (bottom-left corner) -->
+  <path d="M46 62 c0-7 6-12 13-12 9 0 15 8 15 17 0 13-11 23-24 23-17 0-30-14-30-31 0-21 16-36 37-36 20 0 34 15 34 34" stroke-dasharray="4 3"/>
+  <!-- Dino footprint -->
+  <path d="M226 168 L220 156 M232 166 L232 152 M238 168 L244 156 M224 176 Q232 184 240 176" stroke-dasharray="3 2"/>
+</svg>
+"""
 
 
 def a6_card(num, badge, title, body_html, accent="#1E3A2F", section_label="2027 保定探险手帐"):
@@ -34,10 +177,24 @@ def a6_card(num, badge, title, body_html, accent="#1E3A2F", section_label="2027 
       </div>
       <div class="a6-foot">
         <span>{section_label}</span>
-        <span>P.{num:02d} / 20</span>
+        <span>P.{num:02d} / {TOTAL_PAGES}</span>
       </div>
     </div>
     """
+
+
+def scenic_checkin_card(num, badge, title, subtitle, fact, mission, svg_bg, accent="#2C6E75"):
+    body = f"""
+      <div class="sc-sub">{subtitle}</div>
+      <div class="sc-fact">{fact}</div>
+      <div class="sc-canvas">
+        <div class="sc-bg">{svg_bg}</div>
+        <div class="sc-canvas-label">✏️ 淡色手绘底图 · 可以照着描红涂色，或直接写下你的发现！</div>
+        <div class="sc-stamp">景点打卡<br>✓ / 盖章</div>
+      </div>
+      <div class="sc-mission">{mission}</div>
+    """
+    return a6_card(num, badge, title, body, accent=accent, section_label="保定景点打卡 · 手绘写字卡")
 
 
 def treasure_card(num, no_str, cn_name, en_name, hall, desc, en_tip, task_html, accent="#B85D19", star=False):
@@ -65,7 +222,7 @@ def treasure_card(num, no_str, cn_name, en_name, hall, desc, en_tip, task_html, 
 
 
 CARDS = [
-    # ==================== P01: 封面 & 探险家通行证 ====================
+    # ==================== SHEET 1 (P01-P04): 封面 + 行前 + 两日行程 ====================
     a6_card(1, "PASS", "探险家通行证", """
       <div class="hero-card">
         <div class="hero-sub">2027 NEW YEAR · BAODING TRIP</div>
@@ -82,7 +239,6 @@ CARDS = [
       <div class="polite-box">📌 文明提示：拍照不开闪光灯，不触摸珍贵真化石哦！</div>
     """, "#1E3A2F", "Explorer Pass"),
 
-    # ==================== P02: 行前准备 & 预算速查 ====================
     a6_card(2, "PREP", "行前准备 & 预算速查", """
       <div class="prep-item"><span>☐</span><div><strong>实名预约：</strong>微信公众号「中国古动物馆保定自然博物馆」（成人40元，9岁娃优待也需预约），优选 <strong>Day 2 下午场</strong>。</div></div>
       <div class="prep-item"><span>☐</span><div><strong>证件物品：</strong>大人身份证 + 孩子身份证/户口本照片；保温杯、小零食、笔（馆内可存包、有直饮水）。</div></div>
@@ -95,7 +251,6 @@ CARDS = [
       </div>
     """, "#2C6E75", "家长速查 · 行前"),
 
-    # ==================== P03: Day 1 完整行程 ====================
     a6_card(3, "DAY 1", "清代官署 + 直隶第一街", """
       <div class="tl-row"><span class="tl-t">09:30</span><div>☐ <strong>北京出发</strong>：G4 京港澳高速直达保定（1.5~2h）。</div></div>
       <div class="tl-row"><span class="tl-t">11:30</span><div>☐ <strong>保定驴火（或先放行李）</strong>：闫家/永茂/三春驴肉火烧（圆火烧肥瘦；娃纯瘦+小米粥/驴杂汤）；备选白运章包子。</div></div>
@@ -105,7 +260,6 @@ CARDS = [
       <div class="tl-row"><span class="tl-t">18:30</span><div>☐ <strong>晚餐 + 回酒店</strong>：直隶安家罩饼或官府菜；饭后开车约20分钟回美仑美奂深圳园酒店休息。</div></div>
     """, "#2C6E75", "行程打卡 · Day 1"),
 
-    # ==================== P04: Day 2 完整行程 ====================
     a6_card(4, "DAY 2", "古戏楼 + 恐龙天堂 → 返京", """
       <div class="tl-row"><span class="tl-t">08:30</span><div>☐ <strong>自然醒 + 早餐</strong>：养足精神，迎接恐龙探险日！</div></div>
       <div class="tl-row"><span class="tl-t">09:45</span><div>☐ <strong>淮军公所</strong>（距酒店约20分，25元，16:30停入）：徽派马头墙 + 砖雕 + <strong>全国现存最大清代室内大戏楼</strong>，人少超震撼！</div></div>
@@ -114,8 +268,34 @@ CARDS = [
       <div class="tl-row"><span class="tl-t">15:30</span><div>☐ <strong>返京</strong>：紧邻东侧 G4 高速口，不进市区堵车，17:30 左右天黑前到家！</div></div>
     """, "#B85D19", "行程打卡 · Day 2"),
 
-    # ==================== P05: 车上热身英文词卡 (1~6) ====================
-    a6_card(5, "WORDS 1", "车上热身词卡（1~6）", """
+    # ==================== SHEET 2 (P05-P08): 保定四大景点打卡 + 淡色手绘底图 ====================
+    scenic_checkin_card(
+        5, "SPOT 1", "直隶总督署", "Day 1 · 中国保存最完整的清代省级衙署",
+        "曾国藩、李鸿章都曾在这里办公！大堂是古代“省长”升堂断案的地方。",
+        "🎯 <strong>打卡任务：</strong>找到大堂前的「戒石坊」，或者在大堂找找「肃静」「回避」牌！",
+        SVG_ZONGDU, accent="#1E3A2F",
+    ),
+    scenic_checkin_card(
+        6, "SPOT 2", "古莲花池", "Day 1 · 中国十大名园 · 皇帝行宫与书院",
+        "这里曾是清代皇帝南巡的行宫，还有著名的莲池书院，冬天清幽古朴。",
+        "🎯 <strong>打卡任务：</strong>数一数园子里有几座小桥，在画框里添一朵夏天盛开的莲花吧！",
+        SVG_LIANCHI, accent="#2C6E75",
+    ),
+    scenic_checkin_card(
+        7, "SPOT 3", "保定西大街 & 美食", "Day 1 · 直隶第一街 · 元旦亮灯 & 驴火",
+        "明清到民国的老商号一条街！17:30 满街灯笼点亮，记得尝尝酥脆圆驴火。",
+        "🎯 <strong>美食打分：</strong>保定驴火 / 罩饼好吃吗？给它涂亮星星：☆☆☆☆☆",
+        SVG_XIDAJIE, accent="#B85D19",
+    ),
+    scenic_checkin_card(
+        8, "SPOT 4", "淮军公所大戏楼", "Day 2 · 江南徽派马头墙 & 清代最大室内戏楼",
+        "李鸿章主持修建，融合了江南徽派建筑和精美砖雕，室内古戏楼超级震撼！",
+        "🎯 <strong>打卡任务：</strong>抬头看看大戏楼！如果让你上台演一个节目，你想演什么？",
+        SVG_HUAIJUN, accent="#5B4B8A",
+    ),
+
+    # ==================== SHEET 3 (P09-P12): 词卡 + 展厅地图 + 宝藏1 ====================
+    a6_card(9, "WORDS 1", "车上热身词卡（1~6）", """
       <div class="vc-item"><div class="vc-top"><strong>1. Fossil</strong> <span>/ˈfɒsl/</span></div><div class="vc-cn"><strong>化石</strong>：变成石头的远古生命痕迹</div></div>
       <div class="vc-item"><div class="vc-top"><strong>2. Skeleton</strong> <span>/ˈskelɪtn/</span></div><div class="vc-cn"><strong>骨架</strong>：支撑身体的全部骨头</div></div>
       <div class="vc-item"><div class="vc-top"><strong>3. Dinosaur</strong> <span>/ˈdaɪnəsɔː(r)/</span></div><div class="vc-cn"><strong>恐龙</strong>：原意是“恐怖的蜥蜴”</div></div>
@@ -124,8 +304,7 @@ CARDS = [
       <div class="vc-item"><div class="vc-top"><strong>6. Evolution</strong> <span>/ˌiːvəˈluːʃn/</span></div><div class="vc-cn"><strong>演化</strong>：生物在亿万年中慢慢变化</div></div>
     """, "#1E3A2F", "车上英文热身 1/2"),
 
-    # ==================== P06: 车上热身英文词卡 (7~12) ====================
-    a6_card(6, "WORDS 2", "车上热身词卡（7~12）", """
+    a6_card(10, "WORDS 2", "车上热身词卡（7~12）", """
       <div class="vc-item"><div class="vc-top"><strong>7. Extinction</strong> <span>/ɪkˈstɪŋkʃn/</span></div><div class="vc-cn"><strong>灭绝</strong>：某种生物从地球上消失</div></div>
       <div class="vc-item"><div class="vc-top"><strong>8. Mammoth</strong> <span>/ˈmæməθ/</span></div><div class="vc-cn"><strong>猛犸象</strong>：冰河时代长毛大象</div></div>
       <div class="vc-item"><div class="vc-top"><strong>9. Skull</strong> <span>/skʌl/</span></div><div class="vc-cn"><strong>头骨</strong>：保护大脑的头部骨骼</div></div>
@@ -134,8 +313,7 @@ CARDS = [
       <div class="vc-item"><div class="vc-top"><strong>12. Paleontologist</strong> <span>/ˌpeɪliɒnˈtɒlədʒɪst/</span></div><div class="vc-cn"><strong>古生物学家</strong>：Today I am a paleontologist!</div></div>
     """, "#1E3A2F", "车上英文热身 2/2"),
 
-    # ==================== P07: 五大常设展厅打卡地图 ====================
-    a6_card(7, "MAP", "五大常设展厅打卡", """
+    a6_card(11, "MAP", "五大常设展厅打卡", """
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第1站｜地球脉动</strong><br>矿石、天外陨石、喜马拉雅岩石与大陆漂移铁证<strong>水龙兽</strong></div></div>
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第2站｜远古海洋</strong><br>生命从水里走向陆地，寻找“地球第一张脸”<strong>奇迹秀山鱼</strong></div></div>
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第3站｜恐龙帝国</strong><br><strong>马门溪龙、董氏中华猛龙、五彩冠龙</strong>与 3D <strong>哈密翼龙蛋</strong></div></div>
@@ -143,66 +321,67 @@ CARDS = [
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第5站｜灭绝之殇</strong><br>认识生物大灭绝，学会珍惜并守护今天的野生动物</div></div>
     """, "#2C6E75", "博物馆参观动线"),
 
-    # ==================== P08 ~ P15: 8 件镇馆之宝（1 宝 1 卡，大字爽读！） ====================
     treasure_card(
-        8, "No.1", "水龙兽", "Lystrosaurus · The Great Survivor", "地球脉动展厅",
+        12, "No.1", "水龙兽", "Lystrosaurus · The Great Survivor", "地球脉动展厅",
         "2.5 亿年前大灭绝里的“幸运冠军”，体长约 1 米，敦实得像只小猪！科学家在中国、非洲和南极洲都挖到过它，是<strong>远古大陆曾经连在一起</strong>的关键铁证。",
         "\"Lystrosaurus was a tough <strong>survivor</strong> (幸存者) across the ancient supercontinent!\"",
         "🎯 <strong>现场观察任务：</strong>仔细看看它的嘴巴前端，有几颗往下长的小獠牙？<br><div class='ans-row'>答：<span class='sline'></span> 颗</div>",
         accent="#1E3A2F",
     ),
+
+    # ==================== SHEET 4 (P13-P16): 镇馆之宝 No.2 ~ No.5 ====================
     treasure_card(
-        9, "No.2", "奇迹秀山鱼", "Miraculous Fish · Earliest Jawed Fish", "远古海洋展厅",
+        13, "No.2", "奇迹秀山鱼", "Miraculous Fish · Earliest Jawed Fish", "远古海洋展厅",
         "生活在 4.36 亿年前，是世界<strong>最早头尾完整保存的有颌（有下巴）鱼类</strong>，被誉为“地球第一张脸”！全长其实只有约 <strong>3 厘米</strong>，要睁大眼睛仔细找哦。",
         "\"This tiny fish is our super ancient ancestor with a <strong>jaw</strong> (下巴)!\"",
         "🎯 <strong>现场观察任务：</strong>凑近展柜找一找，它和你的大拇指比，谁更长？<br><div class='ans-row'>答：<span class='sline' style='min-width:34mm;'></span></div>",
         accent="#2C6E75",
     ),
     treasure_card(
-        10, "No.3", "董氏中华猛龙", "Sinraptor dongi · Star Treasure", "恐龙帝国 · 头号宝藏",
+        14, "No.3", "董氏中华猛龙", "Sinraptor dongi · Star Treasure", "恐龙帝国 · 头号宝藏",
         "<strong>全世界唯一接近完整保存的中华猛龙骨骼化石！</strong>体长约 7.6 米、身高近 3 米，是 1.6 亿年前侏罗纪奔跑极快的顶级肉食霸主。",
         "\"Sinraptor was a fast <strong>carnivore</strong> (肉食恐龙) with razor-sharp teeth!\"",
         "🎯 <strong>现场观察任务：</strong>观察它的前爪和强壮的后腿，它是靠两脚跑还是四脚跑？<br><div class='ans-row'>答：<span class='sline' style='min-width:34mm;'></span></div>",
         accent="#B85D19", star=True,
     ),
     treasure_card(
-        11, "No.4", "马门溪龙", "Mamenchisaurus · Long-Neck Giant", "恐龙帝国展厅",
+        15, "No.4", "马门溪龙", "Mamenchisaurus · Long-Neck Giant", "恐龙帝国展厅",
         "超级长脖子巨龙！体长可达约 <strong>35 米</strong>（相当于 3 辆大公交车首尾相连），光脖子就占了全身一半长度，原地不动就能吃到高处嫩叶。",
         "\"It was a gentle <strong>herbivore</strong> (植食恐龙) with a super long neck!\"",
         "🎯 <strong>现场观察任务：</strong>站到它的大腿旁边比一比，你的身高大概到它的哪个位置？<br><div class='ans-row'>答：<span class='sline' style='min-width:36mm;'></span></div>",
         accent="#B85D19",
     ),
     treasure_card(
-        12, "No.5", "五彩冠龙", "Guanlong · Ancestor of T-Rex", "恐龙帝国展厅",
+        16, "No.5", "五彩冠龙", "Guanlong · Ancestor of T-Rex", "恐龙帝国展厅",
         "霸王龙家族的早期“老祖宗”！虽只有约 3 米长，却是最早的暴龙类成员之一。头顶长着一道精致的中空薄骨冠，像戴了一顶小皇冠。",
         "\"Guanlong means 'Crowned Dragon' — it wears a thin <strong>crown</strong> (皇冠)!\"",
         "🎯 <strong>现场观察任务：</strong>猜猜它头顶薄薄的“小皇冠”用来干嘛？（圈出答案）<br><div class='ans-row'>[ &nbsp;打架顶撞 &nbsp;/&nbsp; 耍帅吸引伙伴 &nbsp;]</div>",
         accent="#B85D19",
     ),
+
+    # ==================== SHEET 5 (P17-P20): 镇馆之宝 No.6 ~ No.8 + 时代速记 ====================
     treasure_card(
-        13, "No.6", "天山哈密翼龙蛋", "3D Pterosaur Eggs", "恐龙帝国展厅",
+        17, "No.6", "天山哈密翼龙蛋", "3D Pterosaur Eggs", "恐龙帝国展厅",
         "世界极其罕见的 <strong>3D 立体保存</strong>翼龙蛋化石，科学家扫描还在里面看到了未出生的翼龙小宝宝！",
         "\"Fun fact: <strong>Pterosaurs</strong> (翼龙) are flying reptiles, NOT dinosaurs!\"",
         "🎯 <strong>现场观察任务：</strong>猜一猜，这些翼龙蛋是像鸡蛋的硬壳，还是像龟蛋的软壳？<br><div class='ans-row'>答：<span class='sline' style='min-width:34mm;'></span></div>",
         accent="#B85D19",
     ),
     treasure_card(
-        14, "No.7", "埃氏马头骨", "Equus eisenmannae · Longest Skull", "哺乳新生展厅",
+        18, "No.7", "埃氏马头骨", "Equus eisenmannae · Longest Skull", "哺乳新生展厅",
         "<strong>世界上已知个体最大、脸最长的马！</strong>光一个头骨长度就约 <strong>73 厘米</strong>，超长脸既方便嚼硬草，低头吃草时眼睛还能随时提防剑齿虎偷袭。",
         "\"Why the long face? This giant horse had the biggest <strong>skull</strong> (头骨)!\"",
         "🎯 <strong>现场观察任务：</strong>隔空用手掌比一比，它的头骨大概有你几个手掌长？<br><div class='ans-row'>答：<span class='sline'></span> 个手掌</div>",
         accent="#5B4B8A",
     ),
     treasure_card(
-        15, "No.8", "猛犸象", "Mammoth · Ice Age Giant", "哺乳新生展厅",
+        19, "No.8", "猛犸象", "Mammoth · Ice Age Giant", "哺乳新生展厅",
         "冰河时代巨无霸！浑身披着厚厚长毛和厚脂肪御寒，耳朵比现代非洲象小（防止冻伤），弯曲大长牙平均可达约 <strong>2.5 米</strong>长！",
         "\"Mammoths used their curved <strong>tusks</strong> (长牙) to clear snow and find grass!\"",
         "🎯 <strong>现场观察任务：</strong>猜一猜，它在冰天雪地里除了吓退天敌，大长牙还能干嘛？<br><div class='ans-row'>答：<span class='sline' style='min-width:38mm;'></span></div>",
         accent="#5B4B8A",
     ),
-
-    # ==================== P16: 恐龙三大时期 & 冷知识彩蛋 ====================
-    a6_card(16, "ERA", "恐龙三大时期 & 冷知识", """
+    a6_card(20, "ERA", "恐龙三大时期 & 冷知识", """
       <div class="era-box"><strong>三叠纪</strong>（约2.5亿~2亿年前）<br>恐龙刚诞生个头较小；幸存者<strong>水龙兽</strong>遍布大地。</div>
       <div class="era-box" style="border-left-color:#B85D19;"><strong>侏罗纪</strong>（约2亿~1.45亿年前）<br>巨龙黄金时代！<strong>马门溪龙、中华猛龙、五彩冠龙</strong>登场。</div>
       <div class="era-box" style="border-left-color:#2C6E75;"><strong>白垩纪</strong>（约1.45亿~6600万年前）<br>霸王龙、哈密翼龙登场，最后因小行星撞击落幕。</div>
@@ -214,8 +393,8 @@ CARDS = [
       </div>
     """, "#1E3A2F", "古生物速记"),
 
-    # ==================== P17: 灭绝之殇留言 & 5句口语 ====================
-    a6_card(17, "SPEAK", "给地球写句话 & 5句口语", """
+    # ==================== SHEET 6 (P21-P24): 口语 + 挑战 + 淡色手绘底图笔记 + 证书 ====================
+    a6_card(21, "SPEAK", "给地球写句话 & 5句口语", """
       <div class="earth-card">
         <div style="font-weight:700; color:#2C6E75; font-size:8.6pt;">🌍 逛完「灭绝之殇展厅」，给地球写一句话：</div>
         <div class="wline"></div>
@@ -229,8 +408,7 @@ CARDS = [
       <div class="sp-item"><strong>5. We should protect wild animals!</strong><span>我们要一起保护野生动物！</span></div>
     """, "#2C6E75", "思考与口语"),
 
-    # ==================== P18: 探险家大挑战 ====================
-    a6_card(18, "QUIZ", "探险家大挑战", """
+    a6_card(22, "QUIZ", "探险家大挑战", """
       <div style="font-weight:700; color:#1E3A2F; font-size:8.8pt; margin-bottom:1.5mm;">⚡ 挑战 1：英文单词配对（填字母）</div>
       <div class="q-box">
         <div class="q-pairs">
@@ -256,23 +434,23 @@ CARDS = [
       <div class="ans-upside">家长参考答案：1C 2D 3B 4A 5F 6E ｜ 1× 2√ 3√ 4√</div>
     """, "#B85D19", "探险大挑战"),
 
-    # ==================== P19: 手绘化石笔记 ====================
-    a6_card(19, "DRAW", "探险家手绘笔记", """
-      <div style="font-size:8.4pt; color:#4B5563; margin-bottom:2mm;">🎨 画下今天你最喜欢的化石或古生物：</div>
-      <div class="sketch-frame"></div>
+    a6_card(23, "DRAW", "探险家手绘笔记", f"""
+      <div style="font-size:8.2pt; color:#4B5563; margin-bottom:1.8mm;">🎨 照着淡色恐龙/菊石线稿描一描，或画下你最爱的化石：</div>
+      <div class="sketch-frame">
+        <div class="sc-bg" style="opacity:0.26;">{SVG_DINO_TRACE}</div>
+      </div>
       <div class="field-row" style="margin-bottom:2mm;">中文名：<span class="line-fill"></span></div>
       <div class="field-row" style="margin-bottom:2mm;">英文名：<span class="line-fill"></span></div>
       <div class="field-row" style="margin-bottom:0;">喜欢原因：<span class="line-fill"></span></div>
     """, "#2C6E75", "手绘记录"),
 
-    # ==================== P20: 通关认证奖状 ====================
-    a6_card(20, "AWARD", "小小古生物学家认证", """
+    a6_card(24, "AWARD", "小小古生物学家认证", """
       <div class="cert-card">
         <div class="cert-head">🏆 通关认证证书 🏆</div>
         <div class="cert-body">
           兹证明小小探险家<br>
           <span class="cert-name"></span><br>
-          顺利完成 <strong>2027 元旦中国古动物馆<br>（保定自然博物馆）</strong>科学寻宝之旅！
+          顺利完成 <strong>2027 元旦保定亲子自驾<br>&amp; 中国古动物馆</strong>科学寻宝之旅！
         </div>
         <div class="cert-stars">今日自评：☆☆☆☆☆</div>
         <div class="cert-sign">爸妈签字：<span class="sline" style="min-width:26mm;"></span></div>
@@ -290,7 +468,7 @@ HTML = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>2027 元旦保定亲子攻略 & 中国古动物馆 A6 活页探险本（A4 四拼一 · 大字完整版 20卡）</title>
+<title>2027 元旦保定亲子攻略 & 中国古动物馆 A6 活页探险本（24卡含景点淡色手绘底图）</title>
 <style>
   @page {{
     size: A4 portrait;
@@ -323,7 +501,7 @@ HTML = f"""<!DOCTYPE html>
     width: 105mm;
     height: 148.5mm;
     border: 0.35pt dashed #CBD5E1;
-    padding: 15.5mm 6mm 5.5mm 6mm; /* Top 15.5mm clear for 3D-printed A6 short-edge rings! */
+    padding: 15.5mm 6mm 5.5mm 6mm;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -382,6 +560,8 @@ HTML = f"""<!DOCTYPE html>
     flex: 1;
     font-size: 8.8pt;
     line-height: 1.45;
+    display: flex;
+    flex-direction: column;
   }}
   .a6-foot {{
     display: flex;
@@ -391,6 +571,78 @@ HTML = f"""<!DOCTYPE html>
     border-top: 0.6px dashed #E5E7EB;
     padding-top: 1.5mm;
     margin-top: 1.5mm;
+  }}
+
+  /* Scenic Check-in & Traceable Sketch Cards (P05-P08) */
+  .sc-sub {{
+    font-size: 7.6pt;
+    color: #2C6E75;
+    font-weight: 700;
+    margin-bottom: 1.4mm;
+  }}
+  .sc-fact {{
+    font-size: 8.2pt;
+    color: #374151;
+    background: #F8F6F0;
+    border: 0.9px solid #DDD6C5;
+    border-radius: 6px;
+    padding: 1.8mm 2.6mm;
+    margin-bottom: 2.2mm;
+    line-height: 1.38;
+  }}
+  .sc-canvas {{
+    flex: 1;
+    position: relative;
+    border: 1.4px dashed #94A3B8;
+    border-radius: 8px;
+    background: #FCFBF9;
+    overflow: hidden;
+    margin-bottom: 2.2mm;
+    min-height: 58mm;
+  }}
+  .sc-bg {{
+    position: absolute;
+    inset: 4mm 3mm 2mm 3mm;
+    opacity: 0.30; /* Faint tracing / writing guide — crisp in color & B&W! */
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }}
+  .sc-canvas-label {{
+    position: relative;
+    z-index: 2;
+    font-size: 6.8pt;
+    color: #64748B;
+    padding: 1.6mm 2.4mm;
+  }}
+  .sc-stamp {{
+    position: absolute;
+    right: 2.5mm;
+    bottom: 2.5mm;
+    z-index: 3;
+    width: 17mm;
+    height: 17mm;
+    border: 1.4px dashed #B85D19;
+    border-radius: 50%;
+    background: rgba(255, 251, 245, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #B85D19;
+    line-height: 1.2;
+  }}
+  .sc-mission {{
+    font-size: 8.2pt;
+    color: #9A3412;
+    background: #FFF7ED;
+    border: 1px dashed #FDBA74;
+    border-radius: 6px;
+    padding: 1.8mm 2.6mm;
+    line-height: 1.4;
   }}
 
   /* Cover & Fields */
@@ -498,7 +750,7 @@ HTML = f"""<!DOCTYPE html>
     margin-top: 0.3mm;
   }}
 
-  /* Vocab Cards (6 per A6 card = BIG & CRISP!) */
+  /* Vocab Cards */
   .vc-item {{
     background: #F8F6F0;
     border: 0.9px solid #DDD6C5;
@@ -540,7 +792,7 @@ HTML = f"""<!DOCTYPE html>
     line-height: 1;
   }}
 
-  /* Individual Treasure Cards (1 per A6 = spacious!) */
+  /* Individual Treasure Cards */
   .t-meta-row {{
     display: flex;
     justify-content: space-between;
@@ -598,6 +850,7 @@ HTML = f"""<!DOCTYPE html>
   .t-bottom-stamp {{
     display: flex;
     justify-content: flex-end;
+    margin-top: auto;
   }}
   .t-stamp-box {{
     width: 24mm;
@@ -687,13 +940,15 @@ HTML = f"""<!DOCTYPE html>
     transform: rotate(180deg);
   }}
 
-  /* Sketch */
+  /* Sketch with faint dino/ammonite background */
   .sketch-frame {{
+    position: relative;
     border: 1.5px dashed #1E3A2F;
     border-radius: 8px;
-    height: 76mm;
+    height: 75mm;
     background: #FCFBFA;
     margin-bottom: 3mm;
+    overflow: hidden;
   }}
 
   /* Certificate */
@@ -767,4 +1022,4 @@ subprocess.run([
     f"--print-to-pdf={pdf_path}",
     f"file://{html_path}",
 ], check=True)
-print("Generated V2 A6 binder PDF:", pdf_path, os.path.getsize(pdf_path), "bytes")
+print("Generated V3 24-card A6 binder PDF:", pdf_path, os.path.getsize(pdf_path), "bytes")
