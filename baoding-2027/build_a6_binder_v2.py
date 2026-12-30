@@ -94,28 +94,29 @@ SVG_LIANCHI = """
 
 SVG_XIDAJIE = """
 <svg viewBox="0 0 280 200" width="100%" height="100%" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Festive String of New Year Lanterns across top -->
-  <path d="M16 32 Q140 62 264 32" stroke-width="1.5"/>
-  <!-- 5 Hanging Lanterns -->
-  <g>
-    <line x1="48" y1="39" x2="48" y2="50"/><ellipse cx="48" cy="64" rx="11" ry="14"/><line x1="48" y1="78" x2="48" y2="88"/>
-    <line x1="94" y1="47" x2="94" y2="58"/><ellipse cx="94" cy="72" rx="11" ry="14"/><line x1="94" y1="86" x2="94" y2="96"/>
-    <line x1="140" y1="50" x2="140" y2="62"/><ellipse cx="140" cy="78" rx="13" ry="16"/><line x1="140" y1="94" x2="140" y2="106"/>
-    <line x1="186" y1="47" x2="186" y2="58"/><ellipse cx="186" cy="72" rx="11" ry="14"/><line x1="186" y1="86" x2="186" y2="96"/>
-    <line x1="232" y1="39" x2="232" y2="50"/><ellipse cx="232" cy="64" rx="11" ry="14"/><line x1="232" y1="78" x2="232" y2="88"/>
-  </g>
-  <!-- Historic West Street Shopfronts -->
-  <path d="M18 126 L74 114 L74 176 L18 176"/>
-  <path d="M262 126 L206 114 L206 176 L262 176"/>
-  <rect x="30" y="136" width="30" height="24" rx="2"/>
-  <rect x="220" y="136" width="30" height="24" rx="2"/>
-  <!-- Cute Round Crispy Baoding Donkey Burger (驴火) center bottom -->
-  <ellipse cx="140" cy="150" rx="34" ry="16" stroke-width="2"/>
-  <path d="M108 152 Q140 164 172 152" stroke-dasharray="3 3"/>
-  <path d="M116 144 Q140 138 164 144"/>
-  <!-- Steam wisps -->
-  <path d="M128 128 Q124 120 130 114 M142 126 Q138 118 144 112 M154 128 Q150 120 156 114"/>
-  <line x1="16" y1="178" x2="264" y2="178" stroke-dasharray="6 4"/>
+  <!-- Daci Pavilion (大慈阁 3-tier upturned eaves tower) center-left -->
+  <path d="M56 36 Q78 24 100 36" stroke-width="1.8"/>
+  <circle cx="78" cy="20" r="2.5"/>
+  <path d="M46 60 Q78 48 110 60" stroke-width="1.9"/>
+  <line x1="60" y1="36" x2="60" y2="54"/><line x1="96" y1="36" x2="96" y2="54"/>
+  <path d="M36 88 Q78 74 120 88" stroke-width="2.1"/>
+  <line x1="54" y1="60" x2="54" y2="82"/><line x1="102" y1="60" x2="102" y2="82"/>
+  <line x1="48" y1="88" x2="48" y2="174" stroke-width="2"/>
+  <line x1="108" y1="88" x2="108" y2="174" stroke-width="2"/>
+  <rect x="66" y="138" width="24" height="36" rx="10"/>
+
+  <!-- Festive String of West Street Lanterns (right) -->
+  <path d="M126 38 Q196 64 264 36" stroke-width="1.5"/>
+  <line x1="154" y1="47" x2="154" y2="58"/><ellipse cx="154" cy="70" rx="10" ry="13"/><line x1="154" y1="83" x2="154" y2="92"/>
+  <line x1="196" y1="53" x2="196" y2="64"/><ellipse cx="196" cy="78" rx="12" ry="15"/><line x1="196" y1="93" x2="196" y2="104"/>
+  <line x1="238" y1="45" x2="238" y2="56"/><ellipse cx="238" cy="68" rx="10" ry="13"/><line x1="238" y1="81" x2="238" y2="90"/>
+
+  <!-- Cute Round Crispy Baoding Donkey Burger (驴火) bottom-right -->
+  <ellipse cx="196" cy="150" rx="34" ry="15" stroke-width="2"/>
+  <path d="M164 152 Q196 163 228 152" stroke-dasharray="3 3"/>
+  <path d="M172 144 Q196 138 220 144"/>
+  <path d="M184 128 Q180 120 186 114 M196 126 Q192 118 198 112 M208 128 Q204 120 210 114"/>
+  <line x1="16" y1="176" x2="264" y2="176" stroke-dasharray="6 4"/>
 </svg>
 """
 
@@ -251,13 +252,13 @@ CARDS = [
       </div>
     """, "#2C6E75", "家长速查 · 行前"),
 
-    a6_card(3, "DAY 1", "清代官署 + 直隶第一街", """
+    a6_card(3, "DAY 1", "官署 + 大慈阁 + 西大街", """
       <div class="tl-row"><span class="tl-t">09:30</span><div>☐ <strong>北京出发</strong>：G4 京港澳高速直达保定（1.5~2h）。</div></div>
-      <div class="tl-row"><span class="tl-t">11:30</span><div>☐ <strong>保定驴火（或先放行李）</strong>：闫家/永茂/三春驴肉火烧（圆火烧肥瘦；娃纯瘦+小米粥/驴杂汤）；备选白运章包子。</div></div>
-      <div class="tl-row"><span class="tl-t">13:30</span><div>☐ <strong>直隶总督署</strong>（35元，16:30停入）：拼讲解听曾国藩、李鸿章与大堂断案故事。</div></div>
-      <div class="tl-row"><span class="tl-t">15:10</span><div>☐ <strong>古莲花池</strong>（步行5分，约30元，17:30闭园）：十大名园、皇帝行宫与莲池书院，慢逛45分钟。</div></div>
-      <div class="tl-row"><span class="tl-t">16:10</span><div>☐ <strong>保定西大街</strong>（免费）：明清民国古街，从黄昏逛到17:30灯笼全亮，元旦氛围绝佳！</div></div>
-      <div class="tl-row"><span class="tl-t">18:30</span><div>☐ <strong>晚餐 + 回酒店</strong>：直隶安家罩饼或官府菜；饭后开车约20分钟回美仑美奂深圳园酒店休息。</div></div>
+      <div class="tl-row"><span class="tl-t">11:30</span><div>☐ <strong>保定驴火（或先放行李）</strong>：闫家/永茂/三春驴肉火烧；备选白运章包子。</div></div>
+      <div class="tl-row"><span class="tl-t">13:30</span><div>☐ <strong>直隶总督署</strong>（35元，16:30停入）：拼讲解听曾国藩、李鸿章与大堂「公生明」戒石坊故事。</div></div>
+      <div class="tl-row"><span class="tl-t">15:00</span><div>☐ <strong>古莲花池</strong>（步行5分，约30元）：十大名园、行宫与莲池书院，慢逛40分。</div></div>
+      <div class="tl-row"><span class="tl-t">15:50</span><div>☐ <strong>大慈阁</strong>（步行5分，免门票/登阁约10元，16:30停入）：1227年建阁，2027刚好迎800年！</div></div>
+      <div class="tl-row"><span class="tl-t">16:30</span><div>☐ <strong>保定西大街 + 晚餐</strong>：17:30灯笼全亮，吃罩饼/官府菜后开车20分回美仑美奂酒店。</div></div>
     """, "#2C6E75", "行程打卡 · Day 1"),
 
     a6_card(4, "DAY 2", "古戏楼 + 恐龙天堂 → 返京", """
@@ -270,9 +271,9 @@ CARDS = [
 
     # ==================== SHEET 2 (P05-P08): 保定四大景点打卡 + 淡色手绘底图 ====================
     scenic_checkin_card(
-        5, "SPOT 1", "直隶总督署", "Day 1 · 中国保存最完整的清代省级衙署",
-        "曾国藩、李鸿章都曾在这里办公！大堂是古代“省长”升堂断案的地方。",
-        "🎯 <strong>打卡任务：</strong>找到大堂前的「戒石坊」，或者在大堂找找「肃静」「回避」牌！",
+        5, "SPOT 1", "直隶总督署", "Day 1 · 戒石坊「公生明」与十六字《戒石铭》",
+        "<strong>「公生明」来源：</strong>出自《荀子·不苟》“<strong>公生明，偏生暗</strong>”（公正无私才能明辨是非）。牌坊正面写给百姓看，背面刻着《戒石铭》正对总督抬头警醒自己：<br><strong style='color:#1E3A2F;'>“尔俸尔禄，民脂民膏；下民易虐，上天难欺。”</strong>",
+        "🎯 <strong>打卡任务：</strong>站在大堂前找找「公生明」牌坊正反两面的字，并在上方描一描清代大堂吧！",
         SVG_ZONGDU, accent="#1E3A2F",
     ),
     scenic_checkin_card(
@@ -282,9 +283,9 @@ CARDS = [
         SVG_LIANCHI, accent="#2C6E75",
     ),
     scenic_checkin_card(
-        7, "SPOT 3", "保定西大街 & 美食", "Day 1 · 直隶第一街 · 元旦亮灯 & 驴火",
-        "明清到民国的老商号一条街！17:30 满街灯笼点亮，记得尝尝酥脆圆驴火。",
-        "🎯 <strong>美食打分：</strong>保定驴火 / 罩饼好吃吗？给它涂亮星星：☆☆☆☆☆",
+        7, "SPOT 3", "大慈阁 & 西大街", "Day 1 · 建阁800年地标 · 直隶第一街 & 驴火",
+        "“不到大慈阁，何曾到保定”！始建于 <strong>1227 年</strong>，2027 刚好迎 <strong>800 周年</strong>；步行 5 分钟即到西大街看 17:30 亮灯、吃酥脆圆驴火。",
+        "🎯 <strong>双打卡：</strong>☐ 登大慈阁看老城 ｜ 保定驴火打星：☆☆☆☆☆",
         SVG_XIDAJIE, accent="#B85D19",
     ),
     scenic_checkin_card(
@@ -598,7 +599,7 @@ HTML = f"""<!DOCTYPE html>
     background: #FCFBF9;
     overflow: hidden;
     margin-bottom: 2.2mm;
-    min-height: 58mm;
+    min-height: 44mm;
   }}
   .sc-bg {{
     position: absolute;

@@ -103,8 +103,8 @@ A4_HTML = f"""<!DOCTYPE html>
     background: #1E3A2F;
     color: #FFFFFF;
     border-radius: 10px;
-    padding: 7mm 8mm;
-    margin-bottom: 5mm;
+    padding: 5.2mm 7mm;
+    margin-bottom: 3.5mm;
     position: relative;
   }}
   .hero-sub {{
@@ -209,8 +209,9 @@ A4_HTML = f"""<!DOCTYPE html>
   .tl-item {{
     display: flex;
     gap: 2.5mm;
-    margin-bottom: 2.2mm;
-    font-size: 8.5pt;
+    margin-bottom: 1.4mm;
+    font-size: 8.3pt;
+    line-height: 1.38;
     align-items: flex-start;
   }}
   .tl-time {{
@@ -642,16 +643,20 @@ A4_HTML = f"""<!DOCTYPE html>
         <div class="tl-body"><strong>保定驴火（可先到酒店放行李）</strong>：推荐<strong>闫家 / 永茂 / 三春驴肉火烧</strong>（现烤圆火烧配肥瘦；娃点纯瘦 + 小米粥/驴杂汤）；备选<strong>白运章包子铺</strong>。</div>
       </div>
       <div class="tl-item">
-        <div class="tl-time">13:30-15:00</div>
-        <div class="tl-body"><strong>直隶总督署</strong>（35 元，冬季 9:00-17:00，16:30 停入）：中国保存最完整的清代省级衙署，建议拼讲解或租讲解器听曾国藩、李鸿章与大堂断案故事。</div>
+        <div class="tl-time">13:30-14:50</div>
+        <div class="tl-body"><strong>直隶总督署</strong>（35 元，16:30 停入）：清代省级衙署，必看大堂前<strong>「公生明」戒石坊</strong>（源自《荀子》“公生明，偏生暗”；背面刻《戒石铭》“尔俸尔禄，民脂民膏；下民易虐，上天难欺”）。</div>
       </div>
       <div class="tl-item">
-        <div class="tl-time">15:10-16:00</div>
-        <div class="tl-body"><strong>古莲花池</strong>（步行 5 分钟，约 30 元，冬季 9:00-17:30）：十大名园之一，清代皇帝行宫 + 莲池书院，冬日清幽好拍。</div>
+        <div class="tl-time">15:00-15:40</div>
+        <div class="tl-body"><strong>古莲花池</strong>（步行 5 分钟，约 30 元，17:30 闭园）：十大名园之一，清代皇帝行宫 + 莲池书院。</div>
       </div>
       <div class="tl-item">
-        <div class="tl-time">16:10-18:30</div>
-        <div class="tl-body"><strong>保定西大街</strong>（免费）：直隶第一街，茶铺、文创、小吃一应俱全；从黄昏逛到约 17:30 灯笼亮灯，元旦氛围拉满。</div>
+        <div class="tl-time">15:50-16:25</div>
+        <div class="tl-body"><strong>大慈阁</strong>（步行 5 分钟，免门票/登阁约 10 元，16:30 停入）：“不到大慈阁，何曾到保定”，1227 年建阁，2027 刚好迎 <strong>800 周年</strong>！</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:30-18:30</div>
+        <div class="tl-body"><strong>保定西大街</strong>（步行 5 分钟，免费）：直隶第一街，从黄昏逛到约 17:30 灯笼亮灯，元旦氛围拉满。</div>
       </div>
       <div class="tl-item">
         <div class="tl-time">18:30-20:00</div>
