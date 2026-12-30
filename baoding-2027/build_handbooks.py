@@ -625,7 +625,7 @@ A4_HTML = f"""<!DOCTYPE html>
       <li><strong>门票预约：</strong>提前在微信公众号「<strong>中国古动物馆保定自然博物馆</strong>」实名预约（成人 40 元，9 岁小朋友享优待亦需实名预约），优先选 <strong>Day 2 下午场</strong>（逛完直接上高速返京最顺；若仅剩上午场则对调 Day 2 行程）。</li>
       <li><strong>证件物品：</strong>带齐大人身份证 + 孩子身份证（或户口本照片）；馆内可存包、有直饮水，带上保温杯、小零食和一支顺手的笔（填手帐用）。</li>
       <li><strong>穿衣建议：</strong>保定室内外温差大，采用「洋葱式」穿法（保暖内搭 + 卫衣/毛衣 + 羽绒服），进暖气馆方便脱外套。</li>
-      <li><strong>住宿建议：</strong>优先住<strong>老城区（直隶总督署 / 西大街 / 裕华路）</strong>或<strong>万博广场商圈</strong>连锁酒店（全季、亚朵、桔子水晶等），停车后老城步行或起步价打车最省心。</li>
+      <li><strong>已订酒店：</strong><strong>保定深圳园美仑美奂酒店</strong>（莲池区深圳园创智路 199 号，紧邻中国古动物馆与东侧 G4 高速口，距老城约 20~25 分钟车程）。</li>
     </ul>
   </div>
 
@@ -639,7 +639,7 @@ A4_HTML = f"""<!DOCTYPE html>
       </div>
       <div class="tl-item">
         <div class="tl-time">11:30-13:00</div>
-        <div class="tl-body"><strong>酒店入住 + 保定驴火</strong>：推荐<strong>闫家 / 永茂 / 三春驴肉火烧</strong>（现烤圆火烧配肥瘦；娃点纯瘦 + 小米粥/驴杂汤）；备选<strong>白运章包子铺</strong>。</div>
+        <div class="tl-body"><strong>保定驴火（可先到酒店放行李）</strong>：推荐<strong>闫家 / 永茂 / 三春驴肉火烧</strong>（现烤圆火烧配肥瘦；娃点纯瘦 + 小米粥/驴杂汤）；备选<strong>白运章包子铺</strong>。</div>
       </div>
       <div class="tl-item">
         <div class="tl-time">13:30-15:00</div>
@@ -655,7 +655,7 @@ A4_HTML = f"""<!DOCTYPE html>
       </div>
       <div class="tl-item">
         <div class="tl-time">18:30-20:00</div>
-        <div class="tl-body"><strong>晚餐：老保定官府菜 / 罩饼</strong>：推荐<strong>直隶安家罩饼</strong>或官府菜（李鸿章烩菜、锅包肘子、白肉罩饼、总督豆腐）。</div>
+        <div class="tl-body"><strong>晚餐 + 回酒店</strong>：推荐<strong>直隶安家罩饼</strong>或官府菜（李鸿章烩菜、锅包肘子、白肉罩饼、总督豆腐）；饭后开车约 20 分钟回美仑美奂深圳园酒店休息。</div>
       </div>
     </div>
 
@@ -667,11 +667,11 @@ A4_HTML = f"""<!DOCTYPE html>
       </div>
       <div class="tl-item">
         <div class="tl-time">09:45-11:00</div>
-        <div class="tl-body"><strong>淮军公所</strong>（约 25 元，冬季 9:00-17:00，16:30 停入）：李鸿章主持修建，融合江南徽派马头墙与精美砖雕，拥有<strong>全国现存最大清代室内大戏楼</strong>，人少出片。</div>
+        <div class="tl-body"><strong>淮军公所</strong>（距酒店车程约 20 分钟，约 25 元，冬季 9:00-17:00，16:30 停入）：李鸿章主持修建，徽派马头墙 + 精美砖雕 + <strong>全国现存最大清代室内大戏楼</strong>，人少出片。</div>
       </div>
       <div class="tl-item">
         <div class="tl-time">11:15-12:15</div>
-        <div class="tl-body"><strong>提前吃热乎午餐</strong>：开车往保定东侧靠近中国古动物馆方向（约 20 分钟），吃饱再入馆。</div>
+        <div class="tl-body"><strong>返回东侧吃午餐</strong>：开车回深圳园/中国古动物馆附近（约 20 分钟），吃饱再入馆。</div>
       </div>
       <div class="tl-item">
         <div class="tl-time">12:30-15:30</div>

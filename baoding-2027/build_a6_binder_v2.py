@@ -87,7 +87,7 @@ CARDS = [
       <div class="prep-item"><span>☐</span><div><strong>实名预约：</strong>微信公众号「中国古动物馆保定自然博物馆」（成人40元，9岁娃优待也需预约），优选 <strong>Day 2 下午场</strong>。</div></div>
       <div class="prep-item"><span>☐</span><div><strong>证件物品：</strong>大人身份证 + 孩子身份证/户口本照片；保温杯、小零食、笔（馆内可存包、有直饮水）。</div></div>
       <div class="prep-item"><span>☐</span><div><strong>洋葱穿衣：</strong>保暖内搭 + 卫衣/毛衣 + 羽绒服，进暖气馆方便脱外套。</div></div>
-      <div class="prep-item"><span>☐</span><div><strong>住宿停车：</strong>老城区（总督署/西大街）或万博广场连锁酒店（全季/亚朵等），老城步行或打车最省心。</div></div>
+      <div class="prep-item"><span>☐</span><div><strong>已订酒店：</strong><strong>保定深圳园美仑美奂酒店</strong>（创智路199号，紧邻古动物馆与G4高速口，距老城约20~25分钟车程）。</div></div>
       <div class="budget-card">
         <div style="font-weight:700; color:#B85D19; margin-bottom:1mm;">💰 参考预算（一家三口）</div>
         <div>油费过路 260 ｜ 酒店 300~450 ｜ 门票 250~300 ｜ 餐饮 450</div>
@@ -98,18 +98,18 @@ CARDS = [
     # ==================== P03: Day 1 完整行程 ====================
     a6_card(3, "DAY 1", "清代官署 + 直隶第一街", """
       <div class="tl-row"><span class="tl-t">09:30</span><div>☐ <strong>北京出发</strong>：G4 京港澳高速直达保定（1.5~2h）。</div></div>
-      <div class="tl-row"><span class="tl-t">11:30</span><div>☐ <strong>入住 + 保定驴火</strong>：闫家/永茂/三春驴肉火烧（圆火烧肥瘦；娃纯瘦+小米粥/驴杂汤）；备选白运章包子。</div></div>
+      <div class="tl-row"><span class="tl-t">11:30</span><div>☐ <strong>保定驴火（或先放行李）</strong>：闫家/永茂/三春驴肉火烧（圆火烧肥瘦；娃纯瘦+小米粥/驴杂汤）；备选白运章包子。</div></div>
       <div class="tl-row"><span class="tl-t">13:30</span><div>☐ <strong>直隶总督署</strong>（35元，16:30停入）：拼讲解听曾国藩、李鸿章与大堂断案故事。</div></div>
       <div class="tl-row"><span class="tl-t">15:10</span><div>☐ <strong>古莲花池</strong>（步行5分，约30元，17:30闭园）：十大名园、皇帝行宫与莲池书院，慢逛45分钟。</div></div>
       <div class="tl-row"><span class="tl-t">16:10</span><div>☐ <strong>保定西大街</strong>（免费）：明清民国古街，从黄昏逛到17:30灯笼全亮，元旦氛围绝佳！</div></div>
-      <div class="tl-row"><span class="tl-t">18:30</span><div>☐ <strong>晚餐</strong>：直隶安家罩饼或官府菜（李鸿章烩菜、锅包肘子、白肉罩饼、总督豆腐）。</div></div>
+      <div class="tl-row"><span class="tl-t">18:30</span><div>☐ <strong>晚餐 + 回酒店</strong>：直隶安家罩饼或官府菜；饭后开车约20分钟回美仑美奂深圳园酒店休息。</div></div>
     """, "#2C6E75", "行程打卡 · Day 1"),
 
     # ==================== P04: Day 2 完整行程 ====================
     a6_card(4, "DAY 2", "古戏楼 + 恐龙天堂 → 返京", """
       <div class="tl-row"><span class="tl-t">08:30</span><div>☐ <strong>自然醒 + 早餐</strong>：养足精神，迎接恐龙探险日！</div></div>
-      <div class="tl-row"><span class="tl-t">09:45</span><div>☐ <strong>淮军公所</strong>（约25元，16:30停入）：李鸿章主持修建，徽派马头墙 + 砖雕 + <strong>全国现存最大清代室内大戏楼</strong>，人少超震撼！</div></div>
-      <div class="tl-row"><span class="tl-t">11:15</span><div>☐ <strong>提前午餐</strong>：开车往保定东侧古动物馆方向（约20分），吃顿热乎午饭。</div></div>
+      <div class="tl-row"><span class="tl-t">09:45</span><div>☐ <strong>淮军公所</strong>（距酒店约20分，25元，16:30停入）：徽派马头墙 + 砖雕 + <strong>全国现存最大清代室内大戏楼</strong>，人少超震撼！</div></div>
+      <div class="tl-row"><span class="tl-t">11:15</span><div>☐ <strong>返东侧午餐</strong>：开车回深圳园/古动物馆附近（约20分），吃顿热乎午饭。</div></div>
       <div class="tl-row"><span class="tl-t">12:30</span><div>☐ <strong>中国古动物馆</strong>（全室内暖气 + 大停车场）：按手帐打卡五大展厅 + 8 件镇馆之宝！可看球幕/5D恐龙影院或租儿童导览。</div></div>
       <div class="tl-row"><span class="tl-t">15:30</span><div>☐ <strong>返京</strong>：紧邻东侧 G4 高速口，不进市区堵车，17:30 左右天黑前到家！</div></div>
     """, "#B85D19", "行程打卡 · Day 2"),
