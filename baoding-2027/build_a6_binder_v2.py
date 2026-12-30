@@ -23,7 +23,7 @@ import subprocess
 OUT_DIR = "/mnt/storage01/alonzo/bvac/baoding_2027"
 os.makedirs(OUT_DIR, exist_ok=True)
 
-TOTAL_PAGES = 24
+TOTAL_PAGES = 28
 
 # =============================================================================
 # FAINT HAND-DRAWN SVG LINE-ART ILLUSTRATIONS (designed for tracing & writing over!)
@@ -295,8 +295,46 @@ CARDS = [
         SVG_HUAIJUN, accent="#5B4B8A",
     ),
 
-    # ==================== SHEET 3 (P09-P12): 词卡 + 展厅地图 + 宝藏1 ====================
-    a6_card(9, "WORDS 1", "车上热身词卡（1~6）", """
+    # ==================== SHEET 3 (P09-P12): 保定老城深度寻宝彩蛋 & 官府菜故事 ====================
+    a6_card(9, "GUIDE 1", "直隶总督署 · 现场寻宝彩蛋", """
+      <div class="egg-item">☐ <strong>仪门「文东武西」</strong>：只有总督以上大官走正门，下属走侧门——<strong>文官走东、武官走西</strong>！</div>
+      <div class="egg-item">☐ <strong>大堂「丹顶鹤」屏风</strong>：雍正赐「恪恭首牧」匾；丹顶鹤=<strong>一品文官</strong>（文官飞禽、武官走兽），头朝太阳代表敬皇帝。</div>
+      <div class="egg-item">☐ <strong>慈禧赐匾「调鼎凝禧」</strong>：1892年李鸿章70大寿御赐；对联“栋梁华夏资良辅”。</div>
+      <div class="egg-item">☐ <strong>内宅门（二门）</strong>：“大门不出，二门不迈”的二门就是办公区和居住区的分界门！</div>
+      <div class="egg-item">☐ <strong>四堂墙根小洞＝灶塘</strong>：快找墙根的小圆洞！冬天从外面往屋里给总督添炭取暖用的。</div>
+      <div class="egg-item">☐ <strong>清官唐执玉</strong>：把养廉银全拿去救济百姓，去世时竟不够买棺材，雍正闻讯痛哭！</div>
+    """, "#1E3A2F", "纪实彩蛋 · 总督署"),
+
+    a6_card(10, "GUIDE 2", "古莲花池 · 现场寻宝彩蛋", """
+      <div class="egg-item">☐ <strong>800年「雪香园」&amp; 清代北大</strong>：1227年始建，雍正时李卫建<strong>莲池书院</strong>，乾隆7次视察、题诗51首！</div>
+      <div class="egg-item">☐ <strong>康熙「龙飞」巨碑</strong>：春午坡东廊28方碑刻里，找康熙16岁擒鳌拜亲政后挥毫的「龙飞」二字！</div>
+      <div class="egg-item">☐ <strong>元代绿野梯桥 &amp; 霸下</strong>：近800年汉白玉石桥，桥头兽首是龙生九子之一的吞水兽<strong>霸下</strong>；曲步桥分东红莲、西白莲。</div>
+      <div class="egg-item" style="border-color:#B85D19; background:#FFFBF4;">☐ <strong>★ 宛虹亭「连夜逃跑」彩蛋</strong>：找找倒扣莲叶上雕的小桃子！老工匠用谐音<strong>“莲叶(连夜)拖(逃)桃”</strong>暗讽慈禧逃往西安！</div>
+      <div class="egg-item">☐ <strong>别念错「小方丈」匾</strong>：梁同书88岁所书，常被错念成“小方一”，典出东海仙山「方丈」！</div>
+    """, "#2C6E75", "纪实彩蛋 · 古莲花池"),
+
+    a6_card(11, "FOOD", "保定餐桌故事 · 官府菜打卡", """
+      <div class="food-sub">“一道菜一个故事，一道菜一段历史” — 尝到哪道就打勾！</div>
+      <div class="egg-item">☐ <strong>保定驴肉火烧</strong>：现烤酥脆圆火烧，大人肥瘦、娃点纯瘦配小米粥或驴杂汤。</div>
+      <div class="egg-item">☐ <strong>李鸿章烩菜</strong>：官府名厨董茂山创制，秘诀是保定特产<strong>甜面酱</strong>，酱香浓郁！</div>
+      <div class="egg-item">☐ <strong>总督豆腐 &amp; 鸡里蹦</strong>：李鸿章最爱的总督豆腐，康熙皇帝点赞的“鸡里蹦”（鸡肉+虾仁）。</div>
+      <div class="egg-item">☐ <strong>官府六味骨 &amp; 阳春白雪</strong>：李鸿章宴请美国总统格兰特的名菜（三中三西六味调料）。</div>
+      <div class="egg-item">☐ <strong>白肉罩饼</strong>：热汤罩大饼配薄切白肉，冬天吃一口浑身暖和！</div>
+      <div class="food-rate">今日全家最爱美食：<span class="sline" style="min-width:34mm;"></span></div>
+    """, "#B85D19", "保定美食打卡"),
+
+    a6_card(12, "NOTE", "保定古城 800 年 · 自由笔记", """
+      <div style="font-size:8.2pt; color:#4B5563; margin-bottom:2mm;">📌 贴门票、盖纪念章，或写下今天在保定老城最有趣的发现：</div>
+      <div class="free-note-box">
+        <div class="wline" style="height:10mm;"></div>
+        <div class="wline" style="height:10mm;"></div>
+        <div class="wline" style="height:10mm;"></div>
+        <div style="margin-top:4mm; text-align:center; font-size:7.6pt; color:#9CA3AF;">（下方留白可贴总督署 / 古莲花池 / 淮军公所门票或印章）</div>
+      </div>
+    """, "#5B4B8A", "古城自由记录"),
+
+    # ==================== SHEET 4 (P13-P16): 词卡 + 展厅地图 + 宝藏1 ====================
+    a6_card(13, "WORDS 1", "车上热身词卡（1~6）", """
       <div class="vc-item"><div class="vc-top"><strong>1. Fossil</strong> <span>/ˈfɒsl/</span></div><div class="vc-cn"><strong>化石</strong>：变成石头的远古生命痕迹</div></div>
       <div class="vc-item"><div class="vc-top"><strong>2. Skeleton</strong> <span>/ˈskelɪtn/</span></div><div class="vc-cn"><strong>骨架</strong>：支撑身体的全部骨头</div></div>
       <div class="vc-item"><div class="vc-top"><strong>3. Dinosaur</strong> <span>/ˈdaɪnəsɔː(r)/</span></div><div class="vc-cn"><strong>恐龙</strong>：原意是“恐怖的蜥蜴”</div></div>
@@ -305,7 +343,7 @@ CARDS = [
       <div class="vc-item"><div class="vc-top"><strong>6. Evolution</strong> <span>/ˌiːvəˈluːʃn/</span></div><div class="vc-cn"><strong>演化</strong>：生物在亿万年中慢慢变化</div></div>
     """, "#1E3A2F", "车上英文热身 1/2"),
 
-    a6_card(10, "WORDS 2", "车上热身词卡（7~12）", """
+    a6_card(14, "WORDS 2", "车上热身词卡（7~12）", """
       <div class="vc-item"><div class="vc-top"><strong>7. Extinction</strong> <span>/ɪkˈstɪŋkʃn/</span></div><div class="vc-cn"><strong>灭绝</strong>：某种生物从地球上消失</div></div>
       <div class="vc-item"><div class="vc-top"><strong>8. Mammoth</strong> <span>/ˈmæməθ/</span></div><div class="vc-cn"><strong>猛犸象</strong>：冰河时代长毛大象</div></div>
       <div class="vc-item"><div class="vc-top"><strong>9. Skull</strong> <span>/skʌl/</span></div><div class="vc-cn"><strong>头骨</strong>：保护大脑的头部骨骼</div></div>
@@ -314,7 +352,7 @@ CARDS = [
       <div class="vc-item"><div class="vc-top"><strong>12. Paleontologist</strong> <span>/ˌpeɪliɒnˈtɒlədʒɪst/</span></div><div class="vc-cn"><strong>古生物学家</strong>：Today I am a paleontologist!</div></div>
     """, "#1E3A2F", "车上英文热身 2/2"),
 
-    a6_card(11, "MAP", "五大常设展厅打卡", """
+    a6_card(15, "MAP", "五大常设展厅打卡", """
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第1站｜地球脉动</strong><br>矿石、天外陨石、喜马拉雅岩石与大陆漂移铁证<strong>水龙兽</strong></div></div>
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第2站｜远古海洋</strong><br>生命从水里走向陆地，寻找“地球第一张脸”<strong>奇迹秀山鱼</strong></div></div>
       <div class="hall-item"><span class="h-box">☐</span><div><strong>第3站｜恐龙帝国</strong><br><strong>马门溪龙、董氏中华猛龙、五彩冠龙</strong>与 3D <strong>哈密翼龙蛋</strong></div></div>
@@ -323,66 +361,66 @@ CARDS = [
     """, "#2C6E75", "博物馆参观动线"),
 
     treasure_card(
-        12, "No.1", "水龙兽", "Lystrosaurus · The Great Survivor", "地球脉动展厅",
+        16, "No.1", "水龙兽", "Lystrosaurus · The Great Survivor", "地球脉动展厅",
         "2.5 亿年前大灭绝里的“幸运冠军”，体长约 1 米，敦实得像只小猪！科学家在中国、非洲和南极洲都挖到过它，是<strong>远古大陆曾经连在一起</strong>的关键铁证。",
         "\"Lystrosaurus was a tough <strong>survivor</strong> (幸存者) across the ancient supercontinent!\"",
         "🎯 <strong>现场观察任务：</strong>仔细看看它的嘴巴前端，有几颗往下长的小獠牙？<br><div class='ans-row'>答：<span class='sline'></span> 颗</div>",
         accent="#1E3A2F",
     ),
 
-    # ==================== SHEET 4 (P13-P16): 镇馆之宝 No.2 ~ No.5 ====================
+    # ==================== SHEET 5 (P17-P20): 镇馆之宝 No.2 ~ No.5 ====================
     treasure_card(
-        13, "No.2", "奇迹秀山鱼", "Miraculous Fish · Earliest Jawed Fish", "远古海洋展厅",
+        17, "No.2", "奇迹秀山鱼", "Miraculous Fish · Earliest Jawed Fish", "远古海洋展厅",
         "生活在 4.36 亿年前，是世界<strong>最早头尾完整保存的有颌（有下巴）鱼类</strong>，被誉为“地球第一张脸”！全长其实只有约 <strong>3 厘米</strong>，要睁大眼睛仔细找哦。",
         "\"This tiny fish is our super ancient ancestor with a <strong>jaw</strong> (下巴)!\"",
         "🎯 <strong>现场观察任务：</strong>凑近展柜找一找，它和你的大拇指比，谁更长？<br><div class='ans-row'>答：<span class='sline' style='min-width:34mm;'></span></div>",
         accent="#2C6E75",
     ),
     treasure_card(
-        14, "No.3", "董氏中华猛龙", "Sinraptor dongi · Star Treasure", "恐龙帝国 · 头号宝藏",
+        18, "No.3", "董氏中华猛龙", "Sinraptor dongi · Star Treasure", "恐龙帝国 · 头号宝藏",
         "<strong>全世界唯一接近完整保存的中华猛龙骨骼化石！</strong>体长约 7.6 米、身高近 3 米，是 1.6 亿年前侏罗纪奔跑极快的顶级肉食霸主。",
         "\"Sinraptor was a fast <strong>carnivore</strong> (肉食恐龙) with razor-sharp teeth!\"",
         "🎯 <strong>现场观察任务：</strong>观察它的前爪和强壮的后腿，它是靠两脚跑还是四脚跑？<br><div class='ans-row'>答：<span class='sline' style='min-width:34mm;'></span></div>",
         accent="#B85D19", star=True,
     ),
     treasure_card(
-        15, "No.4", "马门溪龙", "Mamenchisaurus · Long-Neck Giant", "恐龙帝国展厅",
+        19, "No.4", "马门溪龙", "Mamenchisaurus · Long-Neck Giant", "恐龙帝国展厅",
         "超级长脖子巨龙！体长可达约 <strong>35 米</strong>（相当于 3 辆大公交车首尾相连），光脖子就占了全身一半长度，原地不动就能吃到高处嫩叶。",
         "\"It was a gentle <strong>herbivore</strong> (植食恐龙) with a super long neck!\"",
         "🎯 <strong>现场观察任务：</strong>站到它的大腿旁边比一比，你的身高大概到它的哪个位置？<br><div class='ans-row'>答：<span class='sline' style='min-width:36mm;'></span></div>",
         accent="#B85D19",
     ),
     treasure_card(
-        16, "No.5", "五彩冠龙", "Guanlong · Ancestor of T-Rex", "恐龙帝国展厅",
+        20, "No.5", "五彩冠龙", "Guanlong · Ancestor of T-Rex", "恐龙帝国展厅",
         "霸王龙家族的早期“老祖宗”！虽只有约 3 米长，却是最早的暴龙类成员之一。头顶长着一道精致的中空薄骨冠，像戴了一顶小皇冠。",
         "\"Guanlong means 'Crowned Dragon' — it wears a thin <strong>crown</strong> (皇冠)!\"",
         "🎯 <strong>现场观察任务：</strong>猜猜它头顶薄薄的“小皇冠”用来干嘛？（圈出答案）<br><div class='ans-row'>[ &nbsp;打架顶撞 &nbsp;/&nbsp; 耍帅吸引伙伴 &nbsp;]</div>",
         accent="#B85D19",
     ),
 
-    # ==================== SHEET 5 (P17-P20): 镇馆之宝 No.6 ~ No.8 + 时代速记 ====================
+    # ==================== SHEET 6 (P21-P24): 镇馆之宝 No.6 ~ No.8 + 时代速记 ====================
     treasure_card(
-        17, "No.6", "天山哈密翼龙蛋", "3D Pterosaur Eggs", "恐龙帝国展厅",
+        21, "No.6", "天山哈密翼龙蛋", "3D Pterosaur Eggs", "恐龙帝国展厅",
         "世界极其罕见的 <strong>3D 立体保存</strong>翼龙蛋化石，科学家扫描还在里面看到了未出生的翼龙小宝宝！",
         "\"Fun fact: <strong>Pterosaurs</strong> (翼龙) are flying reptiles, NOT dinosaurs!\"",
         "🎯 <strong>现场观察任务：</strong>猜一猜，这些翼龙蛋是像鸡蛋的硬壳，还是像龟蛋的软壳？<br><div class='ans-row'>答：<span class='sline' style='min-width:34mm;'></span></div>",
         accent="#B85D19",
     ),
     treasure_card(
-        18, "No.7", "埃氏马头骨", "Equus eisenmannae · Longest Skull", "哺乳新生展厅",
+        22, "No.7", "埃氏马头骨", "Equus eisenmannae · Longest Skull", "哺乳新生展厅",
         "<strong>世界上已知个体最大、脸最长的马！</strong>光一个头骨长度就约 <strong>73 厘米</strong>，超长脸既方便嚼硬草，低头吃草时眼睛还能随时提防剑齿虎偷袭。",
         "\"Why the long face? This giant horse had the biggest <strong>skull</strong> (头骨)!\"",
         "🎯 <strong>现场观察任务：</strong>隔空用手掌比一比，它的头骨大概有你几个手掌长？<br><div class='ans-row'>答：<span class='sline'></span> 个手掌</div>",
         accent="#5B4B8A",
     ),
     treasure_card(
-        19, "No.8", "猛犸象", "Mammoth · Ice Age Giant", "哺乳新生展厅",
+        23, "No.8", "猛犸象", "Mammoth · Ice Age Giant", "哺乳新生展厅",
         "冰河时代巨无霸！浑身披着厚厚长毛和厚脂肪御寒，耳朵比现代非洲象小（防止冻伤），弯曲大长牙平均可达约 <strong>2.5 米</strong>长！",
         "\"Mammoths used their curved <strong>tusks</strong> (长牙) to clear snow and find grass!\"",
         "🎯 <strong>现场观察任务：</strong>猜一猜，它在冰天雪地里除了吓退天敌，大长牙还能干嘛？<br><div class='ans-row'>答：<span class='sline' style='min-width:38mm;'></span></div>",
         accent="#5B4B8A",
     ),
-    a6_card(20, "ERA", "恐龙三大时期 & 冷知识", """
+    a6_card(24, "ERA", "恐龙三大时期 & 冷知识", """
       <div class="era-box"><strong>三叠纪</strong>（约2.5亿~2亿年前）<br>恐龙刚诞生个头较小；幸存者<strong>水龙兽</strong>遍布大地。</div>
       <div class="era-box" style="border-left-color:#B85D19;"><strong>侏罗纪</strong>（约2亿~1.45亿年前）<br>巨龙黄金时代！<strong>马门溪龙、中华猛龙、五彩冠龙</strong>登场。</div>
       <div class="era-box" style="border-left-color:#2C6E75;"><strong>白垩纪</strong>（约1.45亿~6600万年前）<br>霸王龙、哈密翼龙登场，最后因小行星撞击落幕。</div>
@@ -394,8 +432,8 @@ CARDS = [
       </div>
     """, "#1E3A2F", "古生物速记"),
 
-    # ==================== SHEET 6 (P21-P24): 口语 + 挑战 + 淡色手绘底图笔记 + 证书 ====================
-    a6_card(21, "SPEAK", "给地球写句话 & 5句口语", """
+    # ==================== SHEET 7 (P25-P28): 口语 + 挑战 + 淡色手绘底图笔记 + 证书 ====================
+    a6_card(25, "SPEAK", "给地球写句话 & 5句口语", """
       <div class="earth-card">
         <div style="font-weight:700; color:#2C6E75; font-size:8.6pt;">🌍 逛完「灭绝之殇展厅」，给地球写一句话：</div>
         <div class="wline"></div>
@@ -409,7 +447,7 @@ CARDS = [
       <div class="sp-item"><strong>5. We should protect wild animals!</strong><span>我们要一起保护野生动物！</span></div>
     """, "#2C6E75", "思考与口语"),
 
-    a6_card(22, "QUIZ", "探险家大挑战", """
+    a6_card(26, "QUIZ", "探险家大挑战", """
       <div style="font-weight:700; color:#1E3A2F; font-size:8.8pt; margin-bottom:1.5mm;">⚡ 挑战 1：英文单词配对（填字母）</div>
       <div class="q-box">
         <div class="q-pairs">
@@ -435,7 +473,7 @@ CARDS = [
       <div class="ans-upside">家长参考答案：1C 2D 3B 4A 5F 6E ｜ 1× 2√ 3√ 4√</div>
     """, "#B85D19", "探险大挑战"),
 
-    a6_card(23, "DRAW", "探险家手绘笔记", f"""
+    a6_card(27, "DRAW", "探险家手绘笔记", f"""
       <div style="font-size:8.2pt; color:#4B5563; margin-bottom:1.8mm;">🎨 照着淡色恐龙/菊石线稿描一描，或画下你最爱的化石：</div>
       <div class="sketch-frame">
         <div class="sc-bg" style="opacity:0.26;">{SVG_DINO_TRACE}</div>
@@ -445,7 +483,7 @@ CARDS = [
       <div class="field-row" style="margin-bottom:0;">喜欢原因：<span class="line-fill"></span></div>
     """, "#2C6E75", "手绘记录"),
 
-    a6_card(24, "AWARD", "小小古生物学家认证", """
+    a6_card(28, "AWARD", "小小古生物学家认证", """
       <div class="cert-card">
         <div class="cert-head">🏆 通关认证证书 🏆</div>
         <div class="cert-body">
@@ -644,6 +682,37 @@ HTML = f"""<!DOCTYPE html>
     border-radius: 6px;
     padding: 1.8mm 2.6mm;
     line-height: 1.4;
+  }}
+
+  /* Guide Easter Eggs & Food Cards (P09-P12) */
+  .egg-item {{
+    background: #F8F6F0;
+    border: 0.9px solid #DDD6C5;
+    border-radius: 5px;
+    padding: 1.7mm 2.4mm;
+    margin-bottom: 1.8mm;
+    font-size: 7.9pt;
+    line-height: 1.38;
+  }}
+  .food-sub {{
+    font-size: 7.5pt;
+    color: #B85D19;
+    font-weight: 700;
+    margin-bottom: 1.8mm;
+  }}
+  .food-rate {{
+    margin-top: auto;
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: #1E3A2F;
+    padding-top: 1.5mm;
+  }}
+  .free-note-box {{
+    flex: 1;
+    border: 1.4px dashed #94A3B8;
+    border-radius: 8px;
+    padding: 3mm 3.5mm;
+    background: #FCFBF9;
   }}
 
   /* Cover & Fields */
