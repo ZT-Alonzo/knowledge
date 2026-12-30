@@ -269,34 +269,14 @@ CARDS = [
       <div class="tl-row"><span class="tl-t">15:30</span><div>☐ <strong>返京</strong>：紧邻东侧 G4 高速口，不进市区堵车，17:30 左右天黑前到家！</div></div>
     """, "#B85D19", "行程打卡 · Day 2"),
 
-    # ==================== SHEET 2 (P05-P08): 保定四大景点打卡 + 淡色手绘底图 ====================
+    # ==================== SHEET 2 (P05-P08): 直隶总督署(SPOT+GUIDE) + 古莲花池(SPOT+GUIDE) ====================
     scenic_checkin_card(
         5, "SPOT 1", "直隶总督署", "Day 1 · 戒石坊「公生明」与十六字《戒石铭》",
         "<strong>「公生明」来源：</strong>出自《荀子·不苟》“<strong>公生明，偏生暗</strong>”（公正无私才能明辨是非）。牌坊正面写给百姓看，背面刻着《戒石铭》正对总督抬头警醒自己：<br><strong style='color:#1E3A2F;'>“尔俸尔禄，民脂民膏；下民易虐，上天难欺。”</strong>",
         "🎯 <strong>打卡任务：</strong>站在大堂前找找「公生明」牌坊正反两面的字，并在上方描一描清代大堂吧！",
         SVG_ZONGDU, accent="#1E3A2F",
     ),
-    scenic_checkin_card(
-        6, "SPOT 2", "古莲花池", "Day 1 · 中国十大名园 · 皇帝行宫与书院",
-        "这里曾是清代皇帝南巡的行宫，还有著名的莲池书院，冬天清幽古朴。",
-        "🎯 <strong>打卡任务：</strong>数一数园子里有几座小桥，在画框里添一朵夏天盛开的莲花吧！",
-        SVG_LIANCHI, accent="#2C6E75",
-    ),
-    scenic_checkin_card(
-        7, "SPOT 3", "大慈阁 & 西大街", "Day 1 · 建阁800年地标 · 直隶第一街 & 驴火",
-        "“不到大慈阁，何曾到保定”！始建于 <strong>1227 年</strong>，2027 刚好迎 <strong>800 周年</strong>；步行 5 分钟即到西大街看 17:30 亮灯、吃酥脆圆驴火。",
-        "🎯 <strong>双打卡：</strong>☐ 登大慈阁看老城 ｜ 保定驴火打星：☆☆☆☆☆",
-        SVG_XIDAJIE, accent="#B85D19",
-    ),
-    scenic_checkin_card(
-        8, "SPOT 4", "淮军公所大戏楼", "Day 2 · 江南徽派马头墙 & 清代最大室内戏楼",
-        "李鸿章主持修建，融合了江南徽派建筑和精美砖雕，室内古戏楼超级震撼！",
-        "🎯 <strong>打卡任务：</strong>抬头看看大戏楼！如果让你上台演一个节目，你想演什么？",
-        SVG_HUAIJUN, accent="#5B4B8A",
-    ),
-
-    # ==================== SHEET 3 (P09-P12): 保定老城深度寻宝彩蛋 & 官府菜故事 ====================
-    a6_card(9, "GUIDE 1", "直隶总督署 · 现场寻宝彩蛋", """
+    a6_card(6, "GUIDE 1", "直隶总督署 · 现场寻宝彩蛋", """
       <div class="egg-item">☐ <strong>仪门「文东武西」</strong>：只有总督以上大官走正门，下属走侧门——<strong>文官走东、武官走西</strong>！</div>
       <div class="egg-item">☐ <strong>大堂「丹顶鹤」屏风</strong>：雍正赐「恪恭首牧」匾；丹顶鹤=<strong>一品文官</strong>（文官飞禽、武官走兽），头朝太阳代表敬皇帝。</div>
       <div class="egg-item">☐ <strong>慈禧赐匾「调鼎凝禧」</strong>：1892年李鸿章70大寿御赐；对联“栋梁华夏资良辅”。</div>
@@ -304,8 +284,13 @@ CARDS = [
       <div class="egg-item">☐ <strong>四堂墙根小洞＝灶塘</strong>：快找墙根的小圆洞！冬天从外面往屋里给总督添炭取暖用的。</div>
       <div class="egg-item">☐ <strong>清官唐执玉</strong>：把养廉银全拿去救济百姓，去世时竟不够买棺材，雍正闻讯痛哭！</div>
     """, "#1E3A2F", "纪实彩蛋 · 总督署"),
-
-    a6_card(10, "GUIDE 2", "古莲花池 · 现场寻宝彩蛋", """
+    scenic_checkin_card(
+        7, "SPOT 2", "古莲花池", "Day 1 · 中国十大名园 · 皇帝行宫与书院",
+        "这里曾是清代皇帝南巡的行宫，还有著名的莲池书院，冬天清幽古朴。",
+        "🎯 <strong>打卡任务：</strong>数一数园子里有几座小桥，在画框里添一朵夏天盛开的莲花吧！",
+        SVG_LIANCHI, accent="#2C6E75",
+    ),
+    a6_card(8, "GUIDE 2", "古莲花池 · 现场寻宝彩蛋", """
       <div class="egg-item">☐ <strong>800年「雪香园」&amp; 清代北大</strong>：1227年始建，雍正时李卫建<strong>莲池书院</strong>，乾隆7次视察、题诗51首！</div>
       <div class="egg-item">☐ <strong>康熙「龙飞」巨碑</strong>：春午坡东廊28方碑刻里，找康熙16岁擒鳌拜亲政后挥毫的「龙飞」二字！</div>
       <div class="egg-item">☐ <strong>元代绿野梯桥 &amp; 霸下</strong>：近800年汉白玉石桥，桥头兽首是龙生九子之一的吞水兽<strong>霸下</strong>；曲步桥分东红莲、西白莲。</div>
@@ -313,7 +298,14 @@ CARDS = [
       <div class="egg-item">☐ <strong>别念错「小方丈」匾</strong>：梁同书88岁所书，常被错念成“小方一”，典出东海仙山「方丈」！</div>
     """, "#2C6E75", "纪实彩蛋 · 古莲花池"),
 
-    a6_card(11, "FOOD", "保定餐桌故事 · 官府菜打卡", """
+    # ==================== SHEET 3 (P09-P12): 大慈阁&西大街 + 官府菜 + 淮军公所 + 自由笔记 ====================
+    scenic_checkin_card(
+        9, "SPOT 3", "大慈阁 & 西大街", "Day 1 · 建阁800年地标 · 直隶第一街 & 驴火",
+        "“不到大慈阁，何曾到保定”！始建于 <strong>1227 年</strong>，2027 刚好迎 <strong>800 周年</strong>；步行 5 分钟即到西大街看 17:30 亮灯、吃酥脆圆驴火。",
+        "🎯 <strong>双打卡：</strong>☐ 登大慈阁看老城 ｜ 保定驴火打星：☆☆☆☆☆",
+        SVG_XIDAJIE, accent="#B85D19",
+    ),
+    a6_card(10, "FOOD", "保定餐桌故事 · 官府菜打卡", """
       <div class="food-sub">“一道菜一个故事，一道菜一段历史” — 尝到哪道就打勾！</div>
       <div class="egg-item">☐ <strong>保定驴肉火烧</strong>：现烤酥脆圆火烧，大人肥瘦、娃点纯瘦配小米粥或驴杂汤。</div>
       <div class="egg-item">☐ <strong>李鸿章烩菜</strong>：官府名厨董茂山创制，秘诀是保定特产<strong>甜面酱</strong>，酱香浓郁！</div>
@@ -322,7 +314,12 @@ CARDS = [
       <div class="egg-item">☐ <strong>白肉罩饼</strong>：热汤罩大饼配薄切白肉，冬天吃一口浑身暖和！</div>
       <div class="food-rate">今日全家最爱美食：<span class="sline" style="min-width:34mm;"></span></div>
     """, "#B85D19", "保定美食打卡"),
-
+    scenic_checkin_card(
+        11, "SPOT 4", "淮军公所大戏楼", "Day 2 · 江南徽派马头墙 & 清代最大室内戏楼",
+        "李鸿章主持修建，融合了江南徽派建筑和精美砖雕，室内古戏楼超级震撼！",
+        "🎯 <strong>打卡任务：</strong>抬头看看大戏楼！如果让你上台演一个节目，你想演什么？",
+        SVG_HUAIJUN, accent="#5B4B8A",
+    ),
     a6_card(12, "NOTE", "保定古城 800 年 · 自由笔记", """
       <div style="font-size:8.2pt; color:#4B5563; margin-bottom:2mm;">📌 贴门票、盖纪念章，或写下今天在保定老城最有趣的发现：</div>
       <div class="free-note-box">
